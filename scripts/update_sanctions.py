@@ -155,7 +155,11 @@ def download_ofac_sanctions() -> Tuple[bool, list[Path]]:
     return False, []
 
 
-UK_CONLIST_URL = "https://ofsistorage.blob.core.windows.net/publishlive/2022format/ConList.csv"
+# OFSI closed its Consolidated List on 28 January 2026; the old
+# ofsistorage.blob.core.windows.net/publishlive/2022format/ConList.csv URL answers
+# HTTP 409. This is the same ConList.csv layout rebuilt daily from the official
+# UK Sanctions List (FCDO, Open Government Licence v3.0), asset-freeze entries only.
+UK_CONLIST_URL = "https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest/download/ConList.csv"
 
 
 def download_ofac_consolidated() -> Tuple[bool, list]:

@@ -29,7 +29,8 @@ from scripts.update_sanctions import (
     download_uk_sanctions,
     download_eu_sanctions,
     run_conversion_script,
-    update_sanctions_lists
+    update_sanctions_lists,
+    UK_CONLIST_URL,
 )
 
 
@@ -89,7 +90,7 @@ class TestSanctionsDownload:
             assert success is True
             assert file_path is not None and file_path.exists()
             assert file_path.name.startswith("ConList_") and file_path.suffix == ".csv"
-            assert "ofsistorage" in mock_get.call_args[0][0]
+            assert mock_get.call_args[0][0] == UK_CONLIST_URL
 
     @patch('scripts.update_sanctions.requests.post')
     @patch('scripts.update_sanctions.requests.get')
